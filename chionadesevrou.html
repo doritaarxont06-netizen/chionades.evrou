@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Εξωραϊστικός Πολιτιστικός Σύλλογος Χιονάδων Διδυμοτείχου — Merch</title>
+<style>
+:root{
+--accent:#7a1126;
+--accent-light:#9c2f41;
+--bg:#f7f7f7;
+--radius:10px;
+--max:1200px;
+--text:#111;
+--muted:#555;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;
+background:var(--bg);color:var(--text);
+padding-bottom:48px;
+}
+.container{max-width:1200px;margin:0 auto;padding:0 18px}
+header.site-header{
+background:#fff;
+border-bottom:2px solid var(--accent);
+position:sticky;top:0;z-index:100;
+}
+.header-inner{display:flex;align-items:center;justify-content:space-between;padding:12px 0}
+.logo{display:flex;align-items:center;gap:12px;font-weight:700;color:var(--accent);font-size:1.2rem}
+.logo img{height:56px;width:auto;border-radius:8px}
+nav.desktop{display:flex;gap:18px;align-items:center}
+nav.desktop a{
+color:var(--muted);
+text-decoration:none;
+font-weight:600;
+}
+.cart-btn{
+background:transparent;border:2px solid var(--accent);
+color:var(--accent);padding:8px 12px;border-radius:8px;cursor:pointer
+}
+.hamburger{display:none;background:transparent;border:none;font-size:1.4rem;cursor:pointer}
+.hero h1{font-size:2.1rem;margin-bottom:8px}
+.hero p{opacity:0.95;margin-bottom:12px;font-size:1rem}
+.btn-primary{
+background:white;color:var(--accent);
+padding:10px 18px;border-radius:10px;
+text-decoration:none;font-weight:700
+}
+.section{padding:48px 0}
+h2{color:var(--accent);margin-bottom:14px}
+.categories{
+display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:14px;margin-top:14px
+}
+.cat-box{
+background:#fff;padding:20px;border-radius:12px;text-align:center;
+box-shadow:0 8px 24px rgba(0,0,0,0.05)
+}
+.cat-box img{width:56px;margin-bottom:12px}
+.product-grid{
+display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:14px;margin-top:10px
+}
+.card{
+background:#fff;border-radius:12px;overflow:hidden;
+display:flex;flex-direction:column;
+box-shadow:0 8px 22px rgba(0,0,0,0.06)
+}
+.card img{width:100%;height:200px;object-fit:cover;cursor:pointer}
+.card-content{padding:14px;display:flex;flex-direction:column;gap:8px}
+.card h4{font-size:1.03rem}
+.card p{color:var(--muted);font-size:.95rem;flex:1}
+.actions{display:flex;gap:8px;margin-top:8px}
+.btn{padding:9px 12px;border-radius:10px;border:none;cursor:pointer}
+.btn-outline{background:transparent;border:1px solid #ccc;color:var(--muted)}
+.btn-add{background:var(--accent);color:white}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,0.55);display:flex;align-items:center;justify-content:center;z-index:500}
+.hidden{display:none}
+.modal{
+background:#fff;border-radius:12px;padding:18px;width:92%;max-width:920px;
+box-shadow:0 22px 48px rgba(0,0,0,0.5);position:relative
+}
+.modal .close{position:absolute;right:12px;top:10px;background:transparent;border:none;font-size:1.3rem;cursor:pointer}
+.product-modal{display:flex;gap:14px;align-items:flex-start}
+.product-modal img{width:48%;height:320px;object-fit:cover;border-radius:10px}
+.pm-info{width:52%;display:flex;flex-direction:column;gap:10px}
+.pm-info .price{font-weight:700;font-size:1.15rem;color:var(--accent)}
+.cart{
+background:#fff;width:420px;max-height:80vh;overflow:auto;
+padding:16px;border-radius:12px
+}
+.cart-items{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px}
+.cart-items li{
+display:flex;gap:10px;align-items:center;border-bottom:1px solid #eee;padding-bottom:8px
+}
+.cart-items img{width:64px;height:48px;object-fit:cover;border-radius:6px}
+.qty-input{width:66px;padding:6px;border-radius:8px;border:1px solid #ddd}
+.cart-footer{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+.checkout-modal .checkout-body{display:grid;grid-template-columns:1fr 320px;gap:14px}
+.checkout-left{background:#fff;padding:14px;border-radius:10px}
+.checkout-right{background:#fff;padding:14px;border-radius:10px;height:100%}
+.checkout-right h4{margin-bottom:8px}
+.contact-box{
+background:#fff;padding:18px;border-radius:12px;
+box-shadow:0 8px 24px rgba(0,0,0,0.06)
+}
+input,textarea,select{
+width:100%;padding:10px;border-radius:8px;border:1px solid #ccc;margin-bottom:10px
+}
+footer{
+background:#5e0a0a;color:white;text-align:center;padding:26px 0;margin-top:18px
+}
+.mobile-nav{display:none}
+@media(max-width:900px){
+nav.desktop{display:none}
+.hamburger{display:block}
+.mobile-nav{
+display:block;background:#fff;padding:12px;border-bottom:1px solid #ddd;box-shadow:0 6px 18px rgba(0,0,0,0.05)
+}
+.mobile-nav a{display:block;padding:8px 0;color:var(--muted);text-decoration:none}
+.product-modal{flex-direction:column}
+.product-modal img{width:100%;height:240px}
+.pm-info{width:100%}
+.cart{width:92%}
+.checkout-modal .checkout-body{grid-template-columns:1fr;gap:12px}
+.checkout-right{order:-1}
+}
+.hero {
+  background: url("merch.png") center/cover no-repeat;
+  padding: 160px 0;
+  text-align: center;
+  color: white;
+}
+</style>
+</head>
+<body>
+<header class="site-header">
+<div class="container header-inner">
+<div class="logo" aria-hidden="false">
+<img src="chionades.png" alt="Σήμα Συλλόγου">
+<div style="line-height:1">
+<span style="display:block;font-weight:800">Εξωραϊστικός &nbsp;Πολιτιστικός Σύλλογος</span>
+<span style="display:block;font-weight:800;">Χιονάδων — Διδυμότειχο</span>
+</div>
+</div>
+<button id="hamburger" class="hamburger" aria-label="Άνοιγμα μενού">☰</button>
+<nav class="desktop" role="navigation">
+<a href="#merch">Merch</a>
+<a href="#products">Προϊόντα</a>
+<a href="#contact">Επικοινωνία</a>
+<button id="cart-toggle" class="cart-btn" aria-label="Άνοιγμα Καλαθιού">Καλάθι (<span id="cart-count">0</span>)</button>
+</nav>
+</div>
+<div id="mobile-nav" class="mobile-nav hidden container">
+<a href="#merch">Merch</a>
+<a href="#products">Προϊόντα</a>
+<a href="#contact">Επικοινωνία</a>
+</div>
+</header>
+<section class="hero" id="merch">
+<div class="container">
+<h1>Merch του Συλλόγου</h1>
+<p>Υποστηρίστε τις δράσεις μας — Αγοράστε επίσημα είδη</p>
+<br>
+<a href="#products" class="btn-primary">Δες Προϊόντα</a>
+</div>
+</section>
+<section id="products" class="section">
+<div class="container">
+<h2>Προϊόντα</h2>
+<div id="product-grid" class="product-grid"></div>
+</div>
+</section>
+<section id="contact" class="section">
+<div class="container">
+<h2>Επικοινωνία</h2>
+<div class="contact-box">
+<p>Για ερωτήσεις: <strong>τηλ.</strong> +30 69X XXX XXXX — <strong>email:</strong> <span id="club-email">syllogos@example.com</span></p>
+<input id="c-name" placeholder="Όνομα">
+<input id="c-email" type="email" placeholder="Email">
+<textarea id="c-message" rows="4" placeholder="Μήνυμα"></textarea>
+<button id="send-contact" class="btn btn-add">Αποστολή</button>
+</div>
+</div>
+</section>
+<footer>
+<div class="container">© <span id="year"></span> Εξωραϊστικός Πολιτιστικός Σύλλογος Χιονάδων Διδυμοτείχου</div>
+</footer>
+<div id="product-modal" class="overlay hidden" aria-hidden="true">
+<div class="modal product-modal" role="dialog" aria-modal="true">
+<button class="close" id="close-product" aria-label="Κλείσιμο προϊόντος">✕</button>
+<img id="pm-img" src="" alt="">
+<div class="pm-info">
+<h3 id="pm-title"></h3>
+<p id="pm-desc"></p>
+<div class="price" id="pm-price"></div>
+<div style="display:flex;gap:8px;align-items:center;margin-top:6px">
+<input id="pm-qty" type="number" min="1" value="1" class="qty-input">
+<button id="pm-add" class="btn btn-add">Προσθήκη στο καλάθι</button>
+</div>
+</div>
+</div>
+</div>
+<div id="cart-modal" class="overlay hidden" aria-hidden="true">
+<div class="cart" role="dialog" aria-modal="true">
+<h3>Το καλάθι μου</h3>
+<ul id="cart-items" class="cart-items"></ul>
+<div class="cart-footer">
+<div>Σύνολο: <strong id="cart-total">0.00€</strong></div>
+<div style="display:flex;gap:8px">
+<button id="checkout-btn" class="btn btn-add">Ολοκλήρωση Παραγγελίας</button>
+<button id="close-cart" class="btn btn-outline">Κλείσιμο</button>
+</div>
+</div>
+</div>
+</div>
+<div id="checkout-modal" class="overlay hidden" aria-hidden="true">
+<div class="modal checkout-modal" role="dialog" aria-modal="true" style="max-width:980px">
+<button class="close" id="close-checkout" aria-label="Κλείσιμο">✕</button>
+<h3>Ολοκλήρωση Παραγγελίας</h3>
+<div class="checkout-body" style="margin-top:12px">
+  <div class="checkout-left">
+    <div style="margin-bottom:8px;font-weight:700">Στοιχεία Παραλήπτη</div>
+    <input id="ord-name" placeholder="Όνομα / Επώνυμο">
+    <input id="ord-phone" placeholder="Τηλέφωνο">
+    <input id="ord-address" placeholder="Διεύθυνση (προαιρετικό)">
+    <select id="ord-payment">
+      <option value="cod">Πληρωμή κατά την παράδοση (Μετρητά)</option>
+      <option value="bank">Κατάθεση σε λογαριασμό (συνεννόηση)</option>
+    </select>
+    <div style="margin-top:12px">
+      <div style="font-weight:700;margin-bottom:6px">Σύνοψη Παραγγελίας</div>
+      <div id="checkout-summary" style="background:#fafafa;padding:10px;border-radius:8px;border:1px solid #eee;max-height:260px;overflow:auto;font-size:.95rem"></div>
+    </div>
+  </div>
+  <div class="checkout-right">
+    <h4>Αποστολή Παραγγελίας</h4>
+    <p style="color:var(--muted);font-size:.95rem">Η παραγγελία θα σταλεί μόνο στο email του Συλλόγου:</p>
+    <button id="send-email" class="btn btn-outline" style="width:100%;margin-bottom:8px">Στείλε στο email του Συλλόγου</button>
+  </div>
+</div>
+</div>
+</div>
+<script>
+const PRODUCTS = [
+{ id:'m1', title:'Μπλούζα Συλλόγου', price:10, img:"mplouza.png", desc:'Επίσημη μπλούζα του Συλλόγου.' },
+{ id:'m2', title:'Ζακέτα Συλλόγου', price:25, img:"mplouza.png", desc:'Ζεστή ζακέτα με το σήμα του Συλλόγου.' },
+{ id:'m3', title:'Κούπα Συλλόγου', price:5, img:"chionades.png", desc:'Κεραμική κούπα με λογότυπο.' },
+{ id:'m4', title:'Ημερολόγιο', price:5, img:"imerologio.png", desc:'Ετήσιο ημερολόγιο Συλλόγου.' },
+{ id:'m5', title:'Ατζέντα Συλλόγου', price:15, img:"atzenta.png", desc:'Πολυτελής ατζέντα για όλο τον χρόνο.' }
+];
+const CLUB_EMAIL = 'doritaarxont06@gmail.com';
+const grid = document.getElementById('product-grid');
+const cartToggle = document.getElementById('cart-toggle');
+const cartModal = document.getElementById('cart-modal');
+const cartItemsEl = document.getElementById('cart-items');
+const cartCountEl = document.getElementById('cart-count');
+const cartTotalEl = document.getElementById('cart-total');
+const closeCartBtn = document.getElementById('close-cart');
+const checkoutBtn = document.getElementById('checkout-btn');
+const productModal = document.getElementById('product-modal');
+const pmImg = document.getElementById('pm-img');
+const pmTitle = document.getElementById('pm-title');
+const pmDesc = document.getElementById('pm-desc');
+const pmPrice = document.getElementById('pm-price');
+const pmQty = document.getElementById('pm-qty');
+const pmAdd = document.getElementById('pm-add');
+const closeProduct = document.getElementById('close-product');
+const checkoutModal = document.getElementById('checkout-modal');
+const closeCheckout = document.getElementById('close-checkout');
+const checkoutSummary = document.getElementById('checkout-summary');
+const ordName = document.getElementById('ord-name');
+const ordPhone = document.getElementById('ord-phone');
+const ordAddress = document.getElementById('ord-address');
+const ordPayment = document.getElementById('ord-payment');
+const sendEmailBtn = document.getElementById('send-email');
+const hamburger = document.getElementById('hamburger');
+const mobileNav = document.getElementById('mobile-nav');
+let cart = loadCart();
+let currentProduct = null;
+function renderProducts(){
+  grid.innerHTML = PRODUCTS.map(p => `
+  <article class="card" data-id="${p.id}">
+    <img src="${p.img}" alt="${p.title}" data-id="${p.id}">
+    <div class="card-content">
+      <h4>${p.title}</h4>
+      <p>${p.desc}</p>
+      <div class="actions">
+        <button class="btn btn-outline view" data-id="${p.id}">Προβολή</button>
+        <button class="btn btn-add add" data-id="${p.id}">Προσθήκη</button>
+      </div>
+    </div>
+  </article>
+  `).join('');
+}
+renderProducts();
+grid.addEventListener('click', e=>{
+  const viewBtn = e.target.closest('.view');
+  const img = e.target.closest('img[data-id]');
+  const addBtn = e.target.closest('.add');
+  if(viewBtn) openProduct(viewBtn.dataset.id);
+  else if(img) openProduct(img.dataset.id);
+  else if(addBtn) addToCart(addBtn.dataset.id,1);
+});
+function openProduct(id){
+  const p = PRODUCTS.find(x=>x.id===id);
+  if(!p) return;
+  currentProduct = p;
+  pmImg.src = p.img;
+  pmImg.alt = p.title;
+  pmTitle.textContent = p.title;
+  pmDesc.textContent = p.desc;
+  pmPrice.textContent = p.price.toFixed(2) + '€';
+  pmQty.value = 1;
+  productModal.classList.remove('hidden');
+}
+closeProduct.addEventListener('click', ()=> productModal.classList.add('hidden'));
+productModal.addEventListener('click', e=> { if(e.target === productModal) productModal.classList.add('hidden') });
+pmAdd.addEventListener('click', ()=>{
+  if(!currentProduct) return;
+  const q = Math.max(1, parseInt(pmQty.value,10) || 1);
+  addToCart(currentProduct.id, q);
+  productModal.classList.add('hidden');
+});
+cartToggle.addEventListener('click', ()=> cartModal.classList.toggle('hidden'));
+closeCartBtn.addEventListener('click', ()=> cartModal.classList.add('hidden'));
+cartModal.addEventListener('click', e => { if(e.target === cartModal) cartModal.classList.add('hidden') });
+checkoutBtn.addEventListener('click', ()=> {
+  if(cart.length === 0){ alert('Το καλάθι είναι άδειο.'); return; }
+  openCheckout();
+});
+function addToCart(id, qty=1){
+  const existing = cart.find(it => it.id === id);
+  if(existing) existing.qty += qty;
+  else cart.push({ id, qty });
+  saveCart(); renderCart(); flashCartCount();
+}
+function removeFromCart(id){
+  cart = cart.filter(it=>it.id !== id);
+  saveCart(); renderCart();
+}
+function updateQty(id, qty){
+  const it = cart.find(i=>i.id===id); if(!it) return;
+  it.qty = Math.max(1, qty);
+  saveCart(); renderCart();
+}
+function renderCart(){
+  cartItemsEl.innerHTML = '';
+  let total = 0;
+  cart.forEach(item=>{
+    const p = PRODUCTS.find(x=>x.id===item.id);
+    if(!p) return;
+    const line = p.price * item.qty;
+    total += line;
+    const li = document.createElement('li');
+    li.innerHTML = `
+      <img src="${p.img}" alt="${p.title}">
+      <div style="flex:1">
+        <div style="font-weight:600">${p.title}</div>
+        <div style="color:var(--muted);font-size:.95rem">${p.price.toFixed(2)}€ ×
+          <input class="qty-input" type="number" min="1" value="${item.qty}" data-id="${item.id}">
+        </div>
+      </div>
+      <div style="text-align:right">
+        <div style="font-weight:700">${line.toFixed(2)}€</div>
+        <button class="btn btn-outline remove" data-id="${item.id}" style="margin-top:8px">Αφαίρεση</button>
+      </div>
+    `;
+    cartItemsEl.appendChild(li);
+  });
+  cartTotalEl.textContent = total.toFixed(2) + '€';
+  const count = cart.reduce((s,i)=>s+i.qty,0);
+  cartCountEl.textContent = count;
+  cartToggle.textContent = `Καλάθι (${count})`;
+}
+cartItemsEl.addEventListener('input', e=>{
+  const input = e.target.closest('.qty-input');
+  if(!input) return;
+  const id = input.dataset.id; const qty = parseInt(input.value,10) || 1;
+  updateQty(id, qty);
+});
+cartItemsEl.addEventListener('click', e=>{
+  const btn = e.target.closest('.remove');
+  if(!btn) return;
+  removeFromCart(btn.dataset.id);
+});
+function saveCart(){ localStorage.setItem('cart_syllogos_v1', JSON.stringify(cart)); }
+function loadCart(){ try { return JSON.parse(localStorage.getItem('cart_syllogos_v1')) || [] } catch(e) { return [] } }
+function flashCartCount(){
+  try{
+    cartCountEl.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.18)' }, { transform: 'scale(1)' }], { duration: 250 });
+  }catch(e){}
+}
+function openCheckout(){
+  checkoutSummary.innerHTML = buildOrderSummaryHTML();
+  checkoutModal.classList.remove('hidden');
+}
+closeCheckout.addEventListener('click', ()=> checkoutModal.classList.add('hidden'));
+checkoutModal.addEventListener('click', e=> { if(e.target === checkoutModal) checkoutModal.classList.add('hidden') });
+function buildOrderSummaryText(name = '', phone = '', address = '', payment = ''){
+  let lines = [];
+  lines.push('Παραγγελία — Εξωραϊστικός Πολιτιστικός Σύλλογος Χιονάδων Διδυμοτείχου');
+  lines.push('-------------------------------------------');
+  const dt = new Date().toLocaleString('el-GR');
+  lines.push('Ημερομηνία: ' + dt);
+  lines.push('');
+  if(name) lines.push('Όνομα: ' + name);
+  if(phone) lines.push('Τηλέφωνο: ' + phone);
+  if(address) lines.push('Διεύθυνση: ' + address);
+  if(payment) lines.push('Τρόπος Πληρωμής: ' + (payment === 'cod' ? 'Πληρωμή κατά την παράδοση' : 'Κατάθεση σε λογαριασμό'));
+  lines.push('');
+  lines.push('Προϊόντα:');
+  let total = 0;
+  cart.forEach(item=>{
+    const p = PRODUCTS.find(pr=>pr.id === item.id);
+    const line = p.price * item.qty;
+    total += line;
+    lines.push(`- ${p.title} — ${item.qty} x ${p.price.toFixed(2)}€ = ${line.toFixed(2)}€`);
+  });
+  lines.push('');
+  lines.push('Σύνολο: ' + total.toFixed(2) + '€');
+  lines.push('-------------------------------------------');
+  lines.push('Σημειώσεις: ');
+  return lines.join('\n');
+}
+function buildOrderSummaryHTML(){
+  let total = 0;
+  let html = '<div style="font-size:.95rem">';
+  cart.forEach(item=>{
+    const p = PRODUCTS.find(pr=>pr.id===item.id);
+    const line = p.price * item.qty;
+    total += line;
+    html += `<div style="margin-bottom:8px"><strong>${p.title}</strong><div style="color:var(--muted)">${item.qty} × ${p.price.toFixed(2)}€ — ${line.toFixed(2)}€</div></div>`;
+  });
+  html += `<div style="border-top:1px solid #eee;padding-top:8px;font-weight:700">Σύνολο: ${total.toFixed(2)}€</div>`;
+  html += '</div>';
+  return html;
+}
+sendEmailBtn.addEventListener('click', ()=>{
+  const name = ordName.value.trim();
+  const phone = ordPhone.value.trim();
+  if(!name || !phone){ alert('Συμπλήρωσε τουλάχιστον όνομα και τηλέφωνο για την παραγγελία.'); return; }
+  const address = ordAddress.value.trim();
+  const payment = ordPayment.value;
+  const body = buildOrderSummaryText(name, phone, address, payment);
+  const subject = encodeURIComponent('Παραγγελία — Συλλογος Χιονάδων');
+  const mailto = `mailto:${encodeURIComponent(CLUB_EMAIL)}?subject=${subject}&body=${encodeURIComponent(body)}`;
+  window.location.href = mailto;
+  setTimeout(()=>{ if(confirm('Θες να καθαρίσουμε το καλάθι (το demo υπενθυμίζει ότι πρέπει να ελεγχθεί αν η παραγγελία στάλθηκε);')){ cart=[]; saveCart(); renderCart(); checkoutModal.classList.add('hidden'); } }, 800);
+});
+hamburger.addEventListener('click', ()=> mobileNav.classList.toggle('hidden'));
+document.getElementById('send-contact').addEventListener('click', ()=>{
+  const name = document.getElementById('c-name').value.trim();
+  const email = document.getElementById('c-email').value.trim();
+  const message = document.getElementById('c-message').value.trim();
+  if(!name || !email || !message){ alert('Συμπλήρωσε όλα τα πεδία.'); return; }
+  alert('Ευχαριστούμε! Το μήνυμα εστάλη (demo).');
+  document.getElementById('c-name').value=''; document.getElementById('c-email').value=''; document.getElementById('c-message').value='';
+});
+document.getElementById('year').textContent = new Date().getFullYear();
+renderCart();
+</script>
+</body>
+</html>
